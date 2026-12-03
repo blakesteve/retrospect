@@ -755,13 +755,17 @@ export function SkyView() {
                 />
               )}
             />
-            {/* No side padding: each label is centered in its column, and
-                Roster's 32px a side would wrap it on a phone (5.23.0). */}
+            {/* `w-full`: in a grid, a Button whose label might not fit takes
+                its column's width (Roster 5.25.0's README). Without it, WebKit
+                sizes a grid item to its content: at 320px and 200% text "Back
+                to tonight" ran to 357px, past the page. No side padding: with
+                Roster's 32px a side "Jump to a wild night" wraps to two lines
+                (44 to 64px tall) at 320 and 375 in both engines. */}
             <div className="mt-1 grid grid-cols-2 gap-2">
-              <Button size="lg" variant="outline" className="px-0" onClick={nextWild} disabled={!ready || headlines.length === 0}>
+              <Button size="lg" variant="outline" className="w-full px-0" onClick={nextWild} disabled={!ready || headlines.length === 0}>
                 Jump to a wild night
               </Button>
-              <Button size="lg" variant="outline" className="px-0" onClick={() => go(n - 1, "back")} disabled={!ready}>
+              <Button size="lg" variant="outline" className="w-full px-0" onClick={() => go(n - 1, "back")} disabled={!ready}>
                 Back to tonight
               </Button>
             </div>

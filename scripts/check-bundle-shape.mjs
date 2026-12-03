@@ -180,7 +180,7 @@ const PKG = "@blakesteve/roster";
  * ROSTER_CSS_BYTES is every Roster stylesheet the app's CSS imports (today
  * `style.css` and `tokens.css`), each found through the installed package's
  * `exports` and read off disk, pinned at exactly the installed release's
- * size (5.23.0's since 24 November). It is a dependency's fixed cost:
+ * size (5.27.0's since 3 December). It is a dependency's fixed cost:
  * precompiled sheets the app takes whole. About a
  * third of 5.11.0's `style.css`, 50,722 bytes (31%), styles `rst:` classes
  * written nowhere in this app's client JS, so the app is unlikely ever to
@@ -196,7 +196,10 @@ const PKG = "@blakesteve/roster";
  * keyboard; 5.12.0 to 5.14.0: 167,283, +792, all `style.css`; 5.14.0 to
  * 5.15.0: 169,047, +1,764, all `style.css`, 1,084 of it eleven new rules for
  * the Tabs' underline and its colors; 5.15.0 to 5.23.0: 179,273, +10,226, all
- * `style.css`, 1,452 of it 5.22.0's and 1,545 5.23.0's, by Roster's notes).
+ * `style.css`, 1,452 of it 5.22.0's and 1,545 5.23.0's, by Roster's notes;
+ * 5.23.0 to 5.27.0: 205,061, +25,788, all `style.css`, 18,780 of it 5.24.0's
+ * Button looks and 6,373 5.25.0's, by Roster's notes, and the other 635
+ * 5.26.0's and 5.27.0's together, which their notes don't size).
  * A sheet that shrank and wasn't restated would leave slack nobody chose.
  *
  * APP_CSS_CEILING is the emitted CSS less those sheets: Tailwind's base and
@@ -249,6 +252,24 @@ const PKG = "@blakesteve/roster";
  * `_clientMiddlewareManifest.js` (96 to 639 bytes). 1,523,000 restores 4.8%
  * slack.
  *
+ * Raised 3 December 2026, APP_CSS_CEILING 44,000 to 46,500, with Roster
+ * 5.23.0 to 5.27.0 and nothing of the app's grown: measured on clean builds of
+ * cc7e794 and of bb/roster-5-27 over it, the app's side went 42,833 to 45,456
+ * (+2,623), and outside Roster's layer the app's CSS shrank by 47 (the press
+ * rule this branch drops). The rest is Roster's sheet as emitted, which the
+ * subtraction puts on this side. 1,967 is Tailwind's fallback layer emitted
+ * twice: 5.27.0 registers its first inherited property (`--rst-nav-tight`),
+ * the app's Tailwind emits a `:root,:host` fallback of its own for it, and
+ * that rule lands between Roster's fallback block and the app's, so the two
+ * no longer merge (a build without that `@property` emits one block again).
+ * 629 is how much more Roster's layer grew as emitted than its sheets did on
+ * disk (26,417 against 25,788), and 74 its new `@property` rule. 46,500
+ * leaves 1,044, the room the ceiling has been set with. This spends the
+ * app's ceiling on a Roster bump, which the split above was made to stop;
+ * grading the app on its CSS outside Roster's layer, the properties layer
+ * and the `@property` rules (51,609 to 51,562 here) would not, and is the
+ * better fix if this recurs.
+ *
  * Raised 24 October 2026, APP_CSS_CEILING 43,000 to 44,000, measured on a
  * clean build of bb/wheels-focus over 9d0fb11 (main after #41): the app's
  * own CSS 42,978 to 43,001 (+23). What grew is the wheels' focus ring, put
@@ -259,8 +280,8 @@ const PKG = "@blakesteve/roster";
  * set with.
  */
 const CLIENT_JS_CEILING = 1_523_000;
-const ROSTER_CSS_BYTES = 179_273;
-const APP_CSS_CEILING = 44_000;
+const ROSTER_CSS_BYTES = 205_061;
+const APP_CSS_CEILING = 46_500;
 
 const problems = [];
 

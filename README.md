@@ -296,19 +296,18 @@ read (`/u/abc%`) fails in Next's own routing before any of the app runs, so
 there to the not-found page (404) and an API call a 400 with the
 `invalid-username` code.
 
-## Deploy (free tier, on purpose)
+## Deploy (Vercel Pro and Cloudflare R2)
 
-Retrospect is built to cost $0: Vercel Hobby for the app, Cloudflare R2 for
+Retrospect runs on the team's Vercel Pro plan, with Cloudflare R2 for
 storage. R2 was chosen specifically because it has **zero egress fees**, so
-the app's read-heavy access pattern can't generate a surprise bill, and
-Vercel Hobby pauses rather than charges when limits are hit.
+the app's read-heavy access pattern can't generate a surprise bill.
 
 1. Create an R2 bucket (Cloudflare dashboard → R2 → Create bucket).
 2. Create an R2 API token with read/write on that bucket; note the Account ID,
    Access Key ID, and Secret Access Key.
 3. Import the repo into Vercel and set the environment variables below.
 4. Deploy. Histories are stored as gzipped blobs (a 500k-scrobble library is
-   ~7MB), so the 10GB free tier holds roughly a thousand heavy users.
+   ~7MB), so R2's 10GB free tier holds roughly a thousand heavy users.
 
 | Variable | Required | Purpose |
 |---|---|---|
@@ -534,8 +533,11 @@ them since 2014, but never time before its storm began: up to mid-2013 a
 storm's first reading is the moment it began, often off the 3-hour grid.
 
 Nobody runs a backfill by hand. The daily cron (`/api/cron/space`) runs a
-270-second pass inside Vercel Hobby's 300-second limit (`vercel.json` sets
-Fluid compute, which that limit needs), most needed first: DONKI, then the
+270-second pass inside the route's 300-second `maxDuration` (`vercel.json`
+sets Fluid compute, under which 300 seconds is Vercel's default and Pro's
+maximum is 800, or 1,800 in beta: Vercel's docs, updated 24 Aug 2026, read
+3 Dec 2026), most
+needed first: DONKI, then the
 day's refreshes, then the backfill's wanted part (JPL's years, SDO's
 moments, APOD's last year, and EPIC's days around storms, X flares, eclipses
 and close asteroids and its last year), then the rest of APOD and EPIC, each

@@ -2,7 +2,7 @@
 
 **Index**
 
-- **Done:** Discord notices, Roster 5.23.0 and Next.js 16.4.5 (24 Nov 2026) · The sample shows a Maybe again (29 Oct 2026) · The null test covers young histories, and every seam question has a planted test (28 Oct 2026) · A listener with a record in a fresh browser, and what a screen reader is told (27 Oct 2026) · The sync bar people can hear, Roster 5.15.0, and CI in Playwright's image (25 Oct 2026) · The wheels' focus in Safari, Roster 5.14.0, and the audit fixes (24 Oct 2026) · Loading shifts, CI on Ubuntu 24.04, and Next.js 16.4.2 (24 Oct 2026) · Tonight's ℞, long names on the share card, and error pages (21 Oct 2026) · The Sky wheel's glyphs, and Roster 5.12.0 (17 Oct 2026) · Skeletons on Roster's, and the dial's touch drag (15 Oct 2026) · Compare's question sheet on phones (12 Oct 2026) · Next.js 16.4.0 and Roster 5.8.0 (11 Oct 2026) · Whole periods for the four periodic questions (6 Oct 2026) · Answers need a zone, and the null test in CI (5 Oct 2026) · Compare and the share cards (4 Oct 2026) · Sky (3 Oct 2026) · Every night (3 Oct 2026) · Browser checks in CI (3 Oct 2026) · The Tonight revision (3 Oct 2026) · NASA's fill, by priority (2 Oct 2026) · Tonight's follow-ups
+- **Done:** Roster 5.27.0, and Vercel Pro in the README (3 Dec 2026) · Discord notices, Roster 5.23.0 and Next.js 16.4.5 (24 Nov 2026) · The sample shows a Maybe again (29 Oct 2026) · The null test covers young histories, and every seam question has a planted test (28 Oct 2026) · A listener with a record in a fresh browser, and what a screen reader is told (27 Oct 2026) · The sync bar people can hear, Roster 5.15.0, and CI in Playwright's image (25 Oct 2026) · The wheels' focus in Safari, Roster 5.14.0, and the audit fixes (24 Oct 2026) · Loading shifts, CI on Ubuntu 24.04, and Next.js 16.4.2 (24 Oct 2026) · Tonight's ℞, long names on the share card, and error pages (21 Oct 2026) · The Sky wheel's glyphs, and Roster 5.12.0 (17 Oct 2026) · Skeletons on Roster's, and the dial's touch drag (15 Oct 2026) · Compare's question sheet on phones (12 Oct 2026) · Next.js 16.4.0 and Roster 5.8.0 (11 Oct 2026) · Whole periods for the four periodic questions (6 Oct 2026) · Answers need a zone, and the null test in CI (5 Oct 2026) · Compare and the share cards (4 Oct 2026) · Sky (3 Oct 2026) · Every night (3 Oct 2026) · Browser checks in CI (3 Oct 2026) · The Tonight revision (3 Oct 2026) · NASA's fill, by priority (2 Oct 2026) · Tonight's follow-ups
   (2 Oct 2026) · Tonight, the sheets, the
   landing and the reveal (2 Oct 2026) ·
   Questions 5 and 6 test their folklore (1 Oct 2026) · Nights,
@@ -19,12 +19,66 @@
 - **Next, product:** nothing queued after the redesign.
 - **Next, quality:** storms and flares say Yes more often in young histories ·
   a NASA answers test fails just after UTC midnight · the sync's end under a
-  shared link's sheet · three "scrobble"s a visitor still meets · a Button's
-  press rule waits on Roster · three dev tools' advisories wait on npm · Every
+  shared link's sheet · three "scrobble"s a visitor still meets · three dev
+  tools' advisories wait on npm · Every
   night's doors in Safari · loading shifts that need a design change · the
   nights API's bad-range 400s carry no code
 
 ## Done
+
+### Roster 5.27.0, and Vercel Pro in the README (3 December 2026)
+
+- **Roster 5.23.0 to 5.27.0, pinned.** Only Roster moves in the lock; its
+  peers and dependencies are unchanged, and Next stays 16.4.5.
+- **The press rule is gone** (`button.rst\:min-h-fit > span` in globals.css).
+  5.25.0 fixed it in Roster: `e2e/focus.spec.ts`'s Sky check passes in WebKit
+  without the rule on 5.27.0, and fails without it on 5.23.0 (Mars rings
+  after Clear is clicked).
+- **Sky's two grid Buttons take `w-full`** (5.25.0's README). On 5.23.0 in
+  WebKit, at 320px and 200% text, "Back to tonight" ran to 357px, past the
+  page; with `w-full` it keeps to its column, on either version. As built
+  they fit at 320 and 375 at 100% text in both engines, before and after. `px-0` stays: with the side padding back,
+  "Jump to a wild night" wraps to two lines (44 to 64px) at both widths.
+- **The offset list keeps its name, unchanged.** Asked to add an
+  `aria-label` so the open list wouldn't be named by its value. Measured, it
+  already wasn't: on 5.23.0 and 5.27.0 the list is labelled by its trigger,
+  and Chrome's accessibility tree names both "Birthplace’s UTC offset". With
+  the `aria-label`, the trigger read the name twice, so it isn't added.
+  WebKit's own tree wasn't read: Safari could still say the value.
+- **The bundle guard, restated.** Roster's sheets 179,273 to 205,061
+  (+25,788: 18,780 5.24.0's and 6,373 5.25.0's by their notes, 635 the other
+  two). The app's own CSS ceiling
+  44,000 to 46,500: its side went 42,833 to 45,456 with nothing of the app's
+  grown. Outside Roster's layer it shrank by 47 (the press rule); 1,967 is
+  Tailwind's fallback layer emitted twice, because the app's own fallback
+  for 5.27.0's first inherited property splits Roster's block from the
+  app's (the guard's comment has the rest, and a better fix if it recurs). Client JS 1,482,864 to 1,507,850 (+24,986), 15,150 under its
+  ceiling.
+- **The rest moves without code:**
+  - 5.25.0: the view switcher fits at 320 and 200% text without scrolling;
+    in forced colors the selected view now carries a 3px bar; the gold
+    pill's label still reads `#10142e`. At 320 and 200% in WebKit, Tonight's
+    "Show on the wheel" labels spilled their buttons on 5.23.0 (120px of
+    label in 88px) and grow them now; no Button spills on the landing,
+    Tonight, Every night or Compare in either engine. The reveal's wasn't
+    reached. The question sheet's Switch still sits beside its words there,
+    so nothing moves.
+  - 5.26.0: the chart sheet rises onto a phone's keyboard. With a stand-in
+    `visualViewport` 300px short at 390x664 (Roster's own checks do the
+    same), in both engines: on 5.23.0 the panel's bottom stayed at 664,
+    behind the keyboard, and a focused Latitude sat at 770, hidden; on
+    5.27.0 the bottom is the keyboard's top, 364, and Latitude shows at 312.
+    With no keyboard nothing moves. Not checked on a phone.
+  - 5.24.0 and 5.27.0 reach nothing here (no Navbar; Button already showed
+    the pointer).
+- **Vercel Pro in the README and comments.** The app runs on the team's Pro
+  plan; the Deploy section and the cron's comments said Hobby. Words only:
+  `maxDuration` stays 300 (Vercel's default with Fluid compute; Pro allows
+  800, or 1,800 in beta), the pass stays 270 seconds, `vercel.json` is
+  unchanged. The 2 Oct
+  entry below still says Hobby, as it was then.
+- Unit 1,281 in 77 files, the browser checks 216 in both engines, lint with
+  no warnings and the typecheck, on a clean build with both guards.
 
 ### Discord notices, Roster 5.23.0 and Next.js 16.4.5 (24 November 2026)
 
@@ -1496,13 +1550,9 @@ the `threshold` refactor.
       Done 24 Nov, with Roster 5.23.0: 13 of 972 Escapes during the entrance
       froze it on 5.15.0, 0 of 992 on 5.23.0 (see Done). Measured in
       Playwright's WebKit, not in Safari itself.
-- [ ] **A Button's press rule waits on Roster.** `button.rst\:min-h-fit > span`
-      in globals.css sends a press to the button itself, because in WebKit a
-      press on Button's inner span (5.23.0) makes the next focus a script
-      moves count as the keyboard's. Roster's `main`, bound for 5.24.0, still
-      has the span (24 Nov).
-      Take the rule out with the Roster release that fixes it;
-      `e2e/focus.spec.ts` fails in WebKit if it isn't fixed.
+- [x] ~~**A Button's press rule waits on Roster.**~~ Done 3 Dec, with Roster
+      5.27.0: 5.25.0 fixed the press in WebKit, and the rule is gone (see
+      Done).
 - [ ] **Three dev tools' advisories wait on npm.** `npm audit` lists vite
       (high, 5 advisories), vitest and @vitest/mocker (moderate), all fixed
       in range (vite 8.1.6 to 8.3.5, vitest 4.1.12), but npm 11.4.2 and
@@ -1514,6 +1564,10 @@ the `threshold` refactor.
       Retried 24 Nov: npm 11.4.2 still crashes the same way, by `audit fix`
       and `update`. `npm audit` also lists minimatch (moderate) under
       typescript-eslint now, 10 packages in all, stuck behind the same crash.
+      Retried 3 Dec: npm 11.4.2 still crashes the same way. The audit lists
+      11 now (9 moderate, 1 high, 1 critical), the same on `main` and with
+      Roster 5.27.0; the critical is cross-spawn's Windows-only command
+      injection, under dev tools.
 - [ ] **Every night's doors lose their focus ring in Safari after a click.**
       The arrow keys move focus between the doors by script, as the wheels'
       did (24 Oct, above), and the doors' rings are plain CSS

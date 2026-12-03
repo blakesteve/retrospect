@@ -5,8 +5,11 @@ import { runSpaceWork } from "@/lib/space/work";
 export const dynamic = "force-dynamic";
 
 const SOURCES = ["donki-gst", "donki-flr", "jpl-cad", "jpl-fireball", "apod", "sdo", "epic", "epic-priority"];
-/** Vercel Hobby's limit with Fluid compute, on by default (Vercel's docs,
-    24 Aug 2026): a longer pass fills production sooner (architect, 2 Oct 2026). */
+/** 300 seconds, Vercel's default with Fluid compute, on by default. A
+    longer pass fills production sooner, so on 2 Oct 2026 the pass was given
+    the most the plan then allowed (architect). On Pro the maximum is 800
+    seconds, and 1,800 in beta (Vercel's docs, updated 24 Aug 2026, read 3
+    Dec 2026); a longer pass is its own decision. */
 export const maxDuration = 300;
 
 /**
