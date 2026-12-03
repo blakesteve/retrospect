@@ -130,8 +130,9 @@ describe("the space cron route", () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     const res = await call("Bearer s3cret-value-for-tests");
     expect(res.status).toBe(200);
-    // Hobby's 300 s with Fluid compute; it waits for a DONKI pass running
-    // here inside the same 270, leaving 30 for a fetch that times out.
+    // The route's 300 s (Vercel's default with Fluid compute); it waits for
+    // a DONKI pass running here inside the same 270, leaving 30 for a fetch
+    // that times out.
     expect(spaceCronModule.maxDuration).toBe(300);
     expect(pass).toHaveBeenCalledWith({ budgetMs: 270_000, wait: true });
     expect(await res.json()).toMatchObject({ fetches: 3, done: false, left: { epic: 4000 } });
